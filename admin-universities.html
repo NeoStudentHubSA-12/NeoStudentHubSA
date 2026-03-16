@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Manage Universities</title>
+
+<style>
+
+body{font-family:Arial;background:#f4f6fb}
+
+.container{width:90%;max-width:800px;margin:auto}
+
+.card{
+background:white;
+padding:20px;
+margin:20px 0;
+border-radius:10px;
+}
+
+input,textarea{
+width:100%;
+padding:10px;
+margin:10px 0;
+}
+
+button{
+background:#2563eb;
+color:white;
+border:none;
+padding:10px;
+cursor:pointer;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Universities Manager</h2>
+
+<div class="card">
+
+<input id="name" placeholder="University name">
+<textarea id="faculties" placeholder="Faculties"></textarea>
+<input id="open" placeholder="Opening date">
+<input id="close" placeholder="Closing date">
+
+<button onclick="addUni()">Add</button>
+
+</div>
+
+<div id="list"></div>
+
+</div>
+
+<script>
+
+let universities=JSON.parse(localStorage.getItem("universities"))||[]
+
+function save(){
+localStorage.setItem("universities",JSON.stringify(universities))
+}
+
+function addUni(){
+
+let uni={
+name:name.value,
+faculties:faculties.value,
+open:open.value,
+close:close.value
+}
+
+universities.push(uni)
+
+save()
+show()
+
+}
+
+function show(){
+
+list.innerHTML=""
+
+universities.forEach(u=>{
+
+list.innerHTML+=`
+<div class="card">
+<h3>${u.name}</h3>
+<p>${u.faculties}</p>
+<p>Open: ${u.open}</p>
+<p>Close: ${u.close}</p>
+</div>
+`
+
+})
+
+}
+
+show()
+
+</script>
+
+</body>
+</html>

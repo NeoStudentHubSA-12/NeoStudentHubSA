@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NeoStudentHubSA | Login / Sign Up</title>
+<style>
+body{
+  font-family:Arial,sans-serif;
+  background:#f4f6fb;
+  margin:0;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+}
+.container{
+  background:white;
+  padding:30px;
+  border-radius:12px;
+  box-shadow:0 5px 15px rgba(0,0,0,0.1);
+  width:350px;
+}
+h2{text-align:center;}
+form{display:flex; flex-direction:column;}
+input, select{margin-bottom:12px; padding:10px; border-radius:6px; border:1px solid #ccc;}
+button{
+  padding:10px;
+  border:none;
+  border-radius:6px;
+  background:#2563eb;
+  color:white;
+  cursor:pointer;
+}
+p.switch{
+  text-align:center;
+  font-size:14px;
+}
+p.switch a{
+  color:#2563eb;
+  cursor:pointer;
+  text-decoration:none;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- Signup Form -->
+  <form id="signupForm">
+    <h2>Sign Up</h2>
+    <input type="text" id="signupName" placeholder="Name" required>
+    <input type="text" id="signupSurname" placeholder="Surname" required>
+    <input type="email" id="signupEmail" placeholder="Email" required>
+    <select id="signupStatus" required>
+      <option value="">Select Status</option>
+      <option value="Grade 10">Grade 10</option>
+      <option value="Grade 11">Grade 11</option>
+      <option value="Grade 12">Grade 12</option>
+      <option value="Tertiary Student">Tertiary Student</option>
+    </select>
+    <input type="text" id="signupPhone" placeholder="Phone Number" required>
+    <input type="password" id="signupPassword" placeholder="Password" required>
+    <input type="password" id="signupConfirmPassword" placeholder="Confirm Password" required>
+    <button type="submit">Sign Up</button>
+    <p class="switch">Already have an account? <a onclick="showLogin()">Login</a></p>
+  </form>
+
+  <!-- Login Form -->
+  <form id="loginForm" style="display:none;">
+    <h2>Login</h2>
+    <input type="text" id="loginName" placeholder="Name" required>
+    <input type="text" id="loginSurname" placeholder="Surname" required>
+    <input type="email" id="loginEmail" placeholder="Email" required>
+    <input type="password" id="loginPassword" placeholder="Password" required>
+    <button type="submit">Login</button>
+    <p class="switch">Don't have an account? <a onclick="showSignup()">Sign Up</a></p>
+  </form>
+
+</div>
+
+<script>
+// Functions to toggle forms
+function showLogin(){
+  document.getElementById("signupForm").style.display="none";
+  document.getElementById("loginForm").style.display="flex";
+}
+function showSignup(){
+  document.getElementById("signupForm").style.display="flex";
+  document.getElementById("loginForm").style.display="none";
+}
+
+// Load users from localStorage
+let users = JSON.parse(localStorage.getItem("users")) || [];
+
+// Signup logic
+document.getElementById("signupForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  const name = document.getElementById("signupName").value.trim();
+  const surname = document.getElementById("signupSurname").value.trim();
+  const email = document.getElementById("signupEmail").value.trim();
+  const status = document.getElementById("signupStatus").value;
+  const phone = document.getElementById("signupPhone").value.trim();
+  const password = document.getElementById("signupPassword").value;
+  const confirmPassword = document.getElementById("signupConfirmPassword").value;
+
+  if(password !== confirmPassword){
+    alert("Passwords do not match!");
+    return;
+  }
+
+  if(users.find(u => u.email === email)){
+    alert("Email already exists!");
+    return;
+  }
+
+  users.push({name, surname, email, status, phone, password});
+  localStorage.setItem("users", JSON.stringify(users));
+  alert("Sign up successful! Please login.");
+  showLogin();
+});
+
+// Login logic
+document.getElementById("loginForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  const name = document.getElementById("loginName").value.trim();
+  const surname = document.getElementById("loginSurname").value.trim();
+  const email = document.getElementById("loginEmail").value.trim();
+  const password = document.getElementById("loginPassword").value;
+
+  const user = users.find(u => 
+    u.name.toLowerCase() === name.toLowerCase() &&
+    u.surname.toLowerCase() === surname.toLowerCase() &&
+    u.email.toLowerCase() === email.toLowerCase() &&
+    u.password === password
+  );
+
+  if(user){
+    localStorage.setItem("loggedInUser", JSON.stringify(user));
+    alert(`Welcome ${user.name}!`);
+    window.location.href="explore.html"; // first page after login
+  } else {
+    alert("Invalid login details");
+  }
+});
+</script>
+
+</body>
+</html>

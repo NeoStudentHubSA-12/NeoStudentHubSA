@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Announcements</title>
+
+<style>
+
+body{font-family:Arial;background:#f4f6fb}
+
+.container{width:90%;max-width:700px;margin:auto}
+
+.card{
+background:white;
+padding:20px;
+margin:15px 0;
+border-radius:10px;
+}
+
+input{width:100%;padding:10px;margin:10px 0}
+
+button{
+background:#2563eb;
+color:white;
+border:none;
+padding:10px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Announcements</h2>
+
+<input id="ann" placeholder="Write announcement">
+
+<button onclick="add()">Add</button>
+
+<div id="list"></div>
+
+</div>
+
+<script>
+
+let announcements=JSON.parse(localStorage.getItem("announcements"))||[]
+
+function save(){
+localStorage.setItem("announcements",JSON.stringify(announcements))
+}
+
+function add(){
+
+announcements.push(ann.value)
+
+save()
+show()
+
+}
+
+function show(){
+
+list.innerHTML=""
+
+announcements.forEach(a=>{
+
+list.innerHTML+=`
+<div class="card">${a}</div>
+`
+
+})
+
+}
+
+show()
+
+</script>
+
+</body>
+</html>

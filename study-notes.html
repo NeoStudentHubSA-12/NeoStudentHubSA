@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Study Notes | NeoStudentHubSA</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #c2e9fb, #a1c4fd);
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+  }
+  header {
+    width: 100%;
+    padding: 20px;
+    text-align: center;
+    background: rgba(255,255,255,0.2);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  }
+  header h1 {
+    margin: 0;
+    color: #1e40af;
+  }
+  #welcomeMsg {
+    margin-top: 5px;
+    color: #1e3a8a;
+    font-size: 16px;
+  }
+  .card-container {
+    width: 90%;
+    max-width: 800px;
+    margin: 20px 0;
+  }
+  .card {
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    padding: 15px;
+    margin-bottom: 15px;
+    transition: transform 0.2s ease;
+  }
+  .card:hover {
+    transform: translateY(-3px);
+  }
+  .card a {
+    color: #1d4ed8;
+    text-decoration: none;
+    font-weight: bold;
+  }
+  .card a:hover {
+    text-decoration: underline;
+  }
+  #logoutBtn {
+    margin-top: 20px;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 25px;
+    background-color: #2563eb;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+  }
+  #logoutBtn:hover {
+    background-color: #1d4ed8;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Study Notes</h1>
+  <div id="welcomeMsg"></div>
+</header>
+
+<div class="card-container">
+
+  <div class="card">
+    <h3>Khan Academy – Maths & Science</h3>
+    <p>Free lessons for Math, Physics, Chemistry, and Biology. Includes videos and exercises. Some sections may require sign-up for tracking progress.</p>
+    <a href="https://www.khanacademy.org/" target="_blank">Visit Site</a>
+  </div>
+
+  <div class="card">
+    <h3>BBC Bitesize – All Subjects</h3>
+    <p>Revision guides for multiple subjects (Math, English, Science). Interactive quizzes help reinforce knowledge. Free access, no login required for most content.</p>
+    <a href="https://www.bbc.co.uk/bitesize" target="_blank">Visit Site</a>
+  </div>
+
+  <div class="card">
+    <h3>CK-12 Foundation – STEM</h3>
+    <p>Math and Science notes, practice exercises, and simulations. Useful for visual and interactive learners. Free account recommended for personalized tracking.</p>
+    <a href="https://www.ck12.org/student/" target="_blank">Visit Site</a>
+  </div>
+
+  <div class="card">
+    <h3>Coursera – Free Courses</h3>
+    <p>High school subjects and beginner-level courses. Some courses may require free signup. Great for deeper understanding and practical examples.</p>
+    <a href="https://www.coursera.org/" target="_blank">Visit Site</a>
+  </div>
+
+  <div class="card">
+    <h3>Merlot.org – Free Learning Resources</h3>
+    <p>Collection of open educational resources including notes, tutorials, and simulations for various subjects.</p>
+    <a href="https://www.merlot.org/merlot/index.htm" target="_blank">Visit Site</a>
+  </div>
+
+  <div class="card">
+    <h3>HippoCampus – High School Notes</h3>
+    <p>Free online multimedia lessons covering math, science, and social studies. Videos and practice exercises help understanding.</p>
+    <a href="https://www.hippocampus.org/" target="_blank">Visit Site</a>
+  </div>
+
+  <div class="card">
+    <h3>OpenStax – Free Textbooks</h3>
+    <p>Free high school and college-level textbooks in Math, Science, and Economics. PDFs downloadable for offline use.</p>
+    <a href="https://openstax.org/subjects" target="_blank">Visit Site</a>
+  </div>
+
+  <div class="card">
+    <h3>Quizlet – Flashcards & Notes</h3>
+    <p>Create or access flashcards for various subjects. Sign-up required to save progress. Great for quick revisions.</p>
+    <a href="https://quizlet.com/" target="_blank">Visit Site</a>
+  </div>
+
+  <div class="card">
+    <h3>edX – Free Courses</h3>
+    <p>High school and beginner university courses. Free to access course material; optional free signup for certificates.</p>
+    <a href="https://www.edx.org/" target="_blank">Visit Site</a>
+  </div>
+
+  <div class="card">
+    <h3>Top Hat – Open Educational Resources</h3>
+    <p>Free study guides and notes for STEM subjects. Some interactive exercises may require login.</p>
+    <a href="https://tophat.com/" target="_blank">Visit Site</a>
+  </div>
+
+  <div class="card">
+    <h3>CK-12 Flexbooks – Free Textbooks</h3>
+    <p>Customizable digital textbooks covering Maths, Science, and more. Free account recommended for tracking.</p>
+    <a href="https://www.ck12.org/flexbooks/" target="_blank">Visit Site</a>
+  </div>
+
+  <div class="card">
+    <h3>Shmoop – Free Study Guides</h3>
+    <p>Literature, English, and History guides. Some features free, some require signup.</p>
+    <a href="https://www.shmoop.com/" target="_blank">Visit Site</a>
+  </div>
+
+  <div class="card">
+    <h3>MIT OpenCourseWare – High School & Intro</h3>
+    <p>Free lecture notes and resources in science and engineering topics. Free access, no signup required.</p>
+    <a href="https://ocw.mit.edu/index.htm" target="_blank">Visit Site</a>
+  </div>
+
+  <div class="card">
+    <h3>Brightstorm – Free Video Lessons</h3>
+    <p>Math and Science video lessons. Free content available; full access requires signup.</p>
+    <a href="https://www.brightstorm.com/" target="_blank">Visit Site</a>
+  </div>
+
+  <div class="card">
+    <h3>LearnZillion – Free Lesson Resources</h3>
+    <p>High school math and English lessons with exercises and examples. Mostly free, optional login for tracking.</p>
+    <a href="https://learnzillion.com/" target="_blank">Visit Site</a>
+  </div>
+
+</div>
+
+<button id="logoutBtn">Logout</button>
+
+<script>
+  // Login protection
+  const loggedInUser = JSON.parse(localStorage.getItem("loggedInUser"));
+  if(!loggedInUser){
+    alert("Please login first!");
+    window.location.href = "index.html";
+  } else {
+    document.getElementById("welcomeMsg").textContent = `Welcome, ${loggedInUser.name} ${loggedInUser.surname}!`;
+  }
+
+  // Logout
+  document.getElementById("logoutBtn").addEventListener("click", function(){
+    localStorage.removeItem("loggedInUser");
+    window.location.href = "index.html";
+  });
+</script>
+
+</body>
+</html>

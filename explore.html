@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Explore | NeoStudentHubSA</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background: linear-gradient(135deg, #a1c4fd, #c2e9fb);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+  }
+
+  header {
+    width: 100%;
+    padding: 20px;
+    text-align: center;
+    background: rgba(255,255,255,0.2);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  }
+
+  header h1 {
+    margin: 0;
+    color: #1e40af;
+  }
+
+  #welcomeMsg {
+    margin-top: 5px;
+    color: #1e3a8a;
+    font-size: 16px;
+  }
+
+  #searchBar {
+    margin: 20px 0;
+    width: 90%;
+  }
+
+  #searchBar input {
+    width: 100%;
+    padding: 12px;
+    border-radius: 25px;
+    border: none;
+    font-size: 16px;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+  }
+
+  .buttons {
+    display: flex;
+    flex-direction: column;
+    width: 90%;
+    max-width: 400px;
+  }
+
+  .buttons a {
+    text-decoration: none;
+    text-align: center;
+    padding: 18px;
+    margin: 10px 0;
+    border-radius: 25px;
+    background-color: #f87171;
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    transition: all 0.3s ease;
+  }
+
+  .buttons a:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    background-color: #ef4444;
+  }
+
+  #logoutBtn {
+    margin-top: 20px;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 25px;
+    background-color: #2563eb;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    transition: all 0.3s ease;
+  }
+
+  #logoutBtn:hover {
+    background-color: #1d4ed8;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>NeoStudentHubSA</h1>
+  <div id="welcomeMsg"></div>
+</header>
+
+<div id="searchBar">
+  <input type="text" placeholder="Search..." disabled>
+</div>
+
+<div class="buttons">
+  <a href="motivation.html">Motivation</a>
+  <a href="study-notes.html">Study Notes</a>
+  <a href="past-papers.html">Past Papers</a>
+  <a href="universities.html">Universities</a>
+  <a href="colleges.html">TVET Colleges</a>
+  <a href="bursaries.html">Bursaries</a>
+</div>
+
+<button id="logoutBtn">Logout</button>
+
+<script>
+  // Check if user is logged in
+  const loggedInUser = JSON.parse(localStorage.getItem("loggedInUser"));
+  if(!loggedInUser){
+    alert("Please login first!");
+    window.location.href = "index.html";
+  } else {
+    document.getElementById("welcomeMsg").textContent = `Welcome, ${loggedInUser.name} ${loggedInUser.surname}!`;
+  }
+
+  // Logout functionality
+  document.getElementById("logoutBtn").addEventListener("click", function(){
+    localStorage.removeItem("loggedInUser");
+    window.location.href = "index.html";
+  });
+</script>
+
+</body>
+</html>

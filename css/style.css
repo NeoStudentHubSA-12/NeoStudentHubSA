@@ -1,0 +1,119 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #74ebd5, #ACB6E5);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.landing-container {
+    text-align: center;
+    color: #fff;
+}
+
+.landing-buttons {
+    margin-top: 30px;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.bubble-btn {
+    padding: 20px 35px;
+    font-size: 18px;
+    border-radius: 50px;
+    border: none;
+    cursor: pointer;
+    background: #ff6b6b;
+    color: white;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+    transition: 0.3s;
+}
+
+.bubble-btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 25px rgba(0,0,0,0.4);
+    background: #ff4757;
+}
+.home-container{
+    text-align: center;
+    padding: 30px;
+}
+
+.search-bar{
+    width: 80%;
+    padding: 15px;
+    font-size: 16px;
+    border-radius: 50px;
+    border: none;
+    margin-bottom: 40px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.bubble-buttons-container{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+}
+/* ======================= */
+/* Explore Page Bubbles CSS */
+/* ======================= */
+
+.explore-container {
+    text-align: center;
+    padding: 50px 20px;
+    font-family: Arial, sans-serif;
+}
+
+.explore-container h1 {
+    margin-bottom: 10px;
+}
+
+.explore-container p {
+    margin-bottom: 40px;
+    font-size: 18px;
+    color: #555;
+}
+
+.bubbles {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px; /* space between bubbles */
+}
+
+.bubble {
+    display: inline-block;
+    width: 140px;
+    height: 140px;
+    line-height: 140px;
+    border-radius: 50%;
+    background: #4a90e2;
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    text-align: center;
+    box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+    transition: transform 0.3s, box-shadow 0.3s, background 0.3s;
+    font-size: 16px;
+}
+
+/* Hover effect */
+.bubble:hover {
+    transform: translateY(-10px) scale(1.1);
+    box-shadow: 0 15px 25px rgba(0,0,0,0.3);
+    background: #357ABD;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    .bubble {
+        width: 100px;
+        height: 100px;
+        line-height: 100px;
+        font-size: 14px;
+    }
+}

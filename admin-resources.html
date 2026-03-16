@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Resources Manager</title>
+
+<style>
+
+body{font-family:Arial;background:#f4f6fb}
+
+.container{width:90%;max-width:700px;margin:auto}
+
+.card{
+background:white;
+padding:20px;
+margin:20px 0;
+border-radius:10px;
+}
+
+input{width:100%;padding:10px;margin:10px 0}
+
+button{
+background:#2563eb;
+color:white;
+border:none;
+padding:10px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Resources</h2>
+
+<div class="card">
+
+<input id="res" placeholder="Resource title">
+
+<button onclick="addRes()">Add Resource</button>
+
+</div>
+
+<div id="list"></div>
+
+</div>
+
+<script>
+
+let resources=JSON.parse(localStorage.getItem("resources"))||[]
+
+function save(){
+localStorage.setItem("resources",JSON.stringify(resources))
+}
+
+function addRes(){
+
+resources.push(res.value)
+
+save()
+show()
+
+}
+
+function show(){
+
+list.innerHTML=""
+
+resources.forEach(r=>{
+
+list.innerHTML+=`
+<div class="card">${r}</div>
+`
+
+})
+
+}
+
+show()
+
+</script>
+
+</body>
+</html>
